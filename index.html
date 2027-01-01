@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pullups — Get Started</title>
+  <meta name="description" content="Pullups — the app that helps you do more pull-ups, one rep at a time. Coming soon." />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f97316;
+      --card: #161b22;
+      --border: #30363d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h1 span { color: var(--accent); }
+
+    p.tagline {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 34rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cta:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .features {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      width: 15rem;
+    }
+
+    .card .icon { font-size: 1.75rem; display: block; margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">💪</div>
+  <h1>Pull<span>ups</span></h1>
+  <p class="tagline">Build real strength with progressive pull-up training.
+    Track every rep, follow adaptive plans, and hit your first — or your twentieth — pull-up.</p>
+  <a class="cta" href="mailto:contact@example.com?subject=Pullups%20Waitlist">Join the Waitlist</a>
+
+  <div class="features">
+    <div class="card">
+      <span class="icon">📈</span>
+      <h3>Adaptive Plans</h3>
+      <p>Workouts that scale with your progress, week by week.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🔔</span>
+      <h3>Smart Reminders</h3>
+      <p>Consistent training with nudges at the right time.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🏆</span>
+      <h3>Streaks &amp; Goals</h3>
+      <p>Stay motivated with milestones and personal records.</p>
+    </div>
+  </div>
+
+  <footer>© 2026 Pullups · Coming soon to TestFlight and the App Store</footer>
+</body>
+</html>
