@@ -60,6 +60,8 @@
     }
 
     .btnrow { display: flex; justify-content: space-between; margin-top: 1.2rem; gap: .6rem; }
+    .btnrow a.btn { text-decoration: none; }
+    .in-app-note .store-badge img { display: block; height: 38px; margin-top: .55rem; }
     .btn {
       font: inherit; font-weight: 700; cursor: pointer; border: 0;
       padding: .7rem 1.2rem; border-radius: 999px;
@@ -159,7 +161,7 @@
   function exactMaxValue() {
     if (!state.ability || state.ability === "none") return null;
     const n = parseInt(state.exactMax, 10);
-    if (isNaN(n)) return null;
+    if (Number.isNaN(n)) return null;
     const b = ABILITY.find(x => x.key === state.ability);
     return Math.min(Math.max(n, b.lo), b.hi);
   }
@@ -169,7 +171,7 @@
   }
   function age() {
     const n = parseInt(state.age, 10);
-    if (isNaN(n) || n < 10 || n > 99) return null;
+    if (Number.isNaN(n) || n < 10 || n > 99) return null;
     return n;
   }
 
@@ -397,13 +399,13 @@
         rec.why.map(w => el("span", { class: "whyline" }, "\u00B7 " + w))),
       summary(),
       el("div", { class: "in-app-note" },
-        "This recommendation comes from the same rules the ",
-        el("a", { href: "manual.html#training-plans" }, "Pullups app"),
-        " uses. Open the app, tap \u201CHelp me choose a plan\u201D in the training-plan catalog and answer the same questions \u2014 there the app asks your birth year instead of your age, because it stores it in your profile \u2014 then start the plan pre-filled, or pick ",
-        el("strong", {}, p.title),
-        " from the catalog directly."),
+        "You can select this plan in the ",
+        el("a", { href: "index.html" }, "Pullups app"), ".",
+        el("a", { class: "store-badge", title: "Coming soon to the App Store" },
+          el("img", { src: "assets/app-store-badge.svg", alt: "Download on the App Store" }))),
       el("div", { class: "btnrow" },
-        el("button", { class: "btn ghost", onclick: reset }, "Start over"))
+        el("button", { class: "btn ghost", onclick: reset }, "Start over"),
+        el("a", { class: "btn ghost home-link", href: "index.html" }, "Home"))
     );
     return card;
   }
