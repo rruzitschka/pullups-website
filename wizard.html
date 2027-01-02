@@ -126,7 +126,7 @@
   };
 
   // ---- state ----
-  const state = { birthYear: "", sex: null, ability: null, exactMax: "", days: null, goal: null, belt: null };
+  const state = { age: "", sex: null, ability: null, exactMax: "", days: null, goal: null, belt: null };
   let stepIndex = 0;
 
   const SEX = [
@@ -168,9 +168,9 @@
     return exact !== null ? exact : estMax(state.ability);
   }
   function age() {
-    const y = parseInt(state.birthYear, 10);
-    if (isNaN(y) || y < 1930 || y > 2100) return null;
-    return new Date().getFullYear() - y;
+    const n = parseInt(state.age, 10);
+    if (isNaN(n) || n < 10 || n > 99) return null;
+    return n;
   }
 
   /* ---- engine (mirrors PlanRecommendation.wizardRecommendation) ---- */
@@ -263,13 +263,13 @@
     return node;
   }
 
-  const STEPS = ["birthYear", "sex", "ability", "exactMax", "days", "goal", "belt"];
+  const STEPS = ["age", "sex", "ability", "exactMax", "days", "goal", "belt"];
   function activeSteps() {
     return STEPS.filter(s => s !== "exactMax" || (state.ability && state.ability !== "none"));
   }
   function isAnswered(step) {
     switch (step) {
-      case "birthYear": return age() !== null;
+      case "age": return age() !== null;
       case "sex": return state.sex !== null;
       case "ability": return state.ability !== null;
       case "exactMax": return exactMaxValue() !== null;
@@ -308,11 +308,11 @@
       el("div", { class: "step-kicker" }, "Question " + (i + 1) + " of " + steps.length),
     );
 
-    if (step === "birthYear") {
+    if (step === "age") {
       card.append(
-        el("div", { class: "q" }, "What year were you born?"),
+        el("div", { class: "q" }, "How old are you?"),
         el("div", { class: "qhint" }, "Only used to pick safe starting work and age norms past 60."),
-        el("div", { class: "field" }, numberField("birth-year", state.birthYear, v => { state.birthYear = v; }))
+        el("div", { class: "field" }, numberField("age", state.age, v => { state.age = v; }, "e.g. 34"))
       );
     } else if (step === "sex") {
       card.append(
@@ -384,7 +384,7 @@
       el("div", { class: "in-app-note" },
         "This recommendation comes from the same rules the ",
         el("a", { href: "manual.html#training-plans" }, "Pullups app"),
-        " uses. Open the app, tap \u201CHelp me choose a plan\u201D in the training-plan catalog, answer the same questions and start the plan pre-filled \u2014 or pick ",
+        " uses. Open the app, tap \u201CHelp me choose a plan\u201D in the training-plan catalog and answer the same questions \u2014 there the app asks your birth year instead of your age, because it stores it in your profile \u2014 then start the plan pre-filled, or pick ",
         el("strong", {}, p.title),
         " from the catalog directly."),
       el("div", { class: "btnrow" },
@@ -402,7 +402,7 @@
       ["Days", DAYS.find(d => d.key === state.days).label],
       ["Goal", GOALS.find(g => g.key === state.goal).label],
       ["Belt", state.belt === "yes" ? "Available" : "Not available"],
-      ["Age", age() !== null ? String(age()) : "\u2014"],
+      ["Age", age() !== null ? age() + " years" : "\u2014"],
       ["Sex", SEX.find(s => s.key === state.sex).label],
     ].filter(Boolean);
     return el("div", { class: "summary" },
@@ -410,7 +410,7 @@
   }
 
   function reset() {
-    Object.keys(state).forEach(k => { state[k] = k === "birthYear" || k === "exactMax" ? "" : null; });
+    Object.keys(state).forEach(k => { state[k] = k === "age" || k === "exactMax" ? "" : null; });
     stepIndex = 0;
     render();
   }
