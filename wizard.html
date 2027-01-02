@@ -291,11 +291,24 @@
       selected ? el("span", { class: "check" }, "\u2713") : null
     );
   }
+  // Number inputs must NOT trigger a full re-render on every keystroke:
+  // rebuilding the DOM would drop the field's focus mid-typing. The
+  // onInput callback updates state and then refreshes only the pieces
+  // that depend on it (Next button, progress bar) in place.
   function numberField(id, value, onInput, placeholder) {
     const input = el("input", { type: "number", id, placeholder: placeholder || "", min: "0" });
     input.value = value;
-    input.addEventListener("input", () => { onInput(input.value); render(); });
+    input.addEventListener("input", () => onInput(input.value));
     return input;
+  }
+
+  // In-place refresh of the step's live pieces after an input change.
+  function liveRefresh(card, step) {
+    const btn = card.querySelector(".btn.primary");
+    if (btn) btn.disabled = !isAnswered(step);
+    const steps = activeSteps();
+    const bar = card.querySelector(".progress > div");
+    if (bar) bar.style.width = (steps.filter(isAnswered).length / steps.length) * 100 + "%";
   }
 
   function stepCard() {
@@ -309,10 +322,11 @@
     );
 
     if (step === "age") {
+      const refresh = () => liveRefresh(card, step);
       card.append(
         el("div", { class: "q" }, "How old are you?"),
         el("div", { class: "qhint" }, "Only used to pick safe starting work and age norms past 60."),
-        el("div", { class: "field" }, numberField("age", state.age, v => { state.age = v; }, "e.g. 34"))
+        el("div", { class: "field" }, numberField("age", state.age, v => { state.age = v; refresh(); }, "e.g. 34"))
       );
     } else if (step === "sex") {
       card.append(
@@ -330,10 +344,11 @@
           })))
       );
     } else if (step === "exactMax") {
+      const refresh = () => liveRefresh(card, step);
       card.append(
         el("div", { class: "q" }, "And your exact max — how many strict reps in one all-out set?"),
         el("div", { class: "qhint" }, "This calibrates your baseline: it decides the weighted gate and your volume tier."),
-        el("div", { class: "field" }, numberField("exact-max", state.exactMax, v => { state.exactMax = v; }, "e.g. 7"))
+        el("div", { class: "field" }, numberField("exact-max", state.exactMax, v => { state.exactMax = v; refresh(); }, "e.g. 7"))
       );
     } else if (step === "days") {
       card.append(
