@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find the right training plan — Pullups</title>
+  <meta name="description" content="Answer seven quick questions and get a recommended pull-up training plan — the same rules the Pullups app uses to pick your plan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #733005, #ff9108);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
+    .hero { text-align: center; }
+    .logo { width: 96px; height: 96px; max-width: 30vw; }
+    h1 {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 38px; font-weight: 900; letter-spacing: -0.02em; margin-top: 12px;
+    }
+    .tagline { font-size: 1.05rem; color: rgba(255,255,255,.9); margin-top: 8px; }
+
+    .card {
+      background: rgba(255,255,255,.97); color: #2b211c;
+      border-radius: 16px; padding: 1.6rem 1.4rem; margin-top: 2rem;
+      line-height: 1.55; font-size: .98rem;
+    }
+
+    .progress { height: 5px; background: #f0e4d8; border-radius: 3px; overflow: hidden; }
+    .progress > div { height: 100%; background: #ff9108; transition: width .25s; }
+
+    .step-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; color: #b35a00; margin-top: 1.1rem; }
+    .q { font-size: 1.08rem; font-weight: 700; color: #2b211c; margin-top: .35rem; }
+    .qhint { font-size: .88rem; color: #7a6a5f; margin-top: .25rem; }
+    .q .note { font-weight: 500; color: #7a6a5f; font-size: .9rem; }
+
+    .options { display: grid; gap: .55rem; margin-top: .9rem; }
+    .opt {
+      display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+      width: 100%; text-align: left; font: inherit; cursor: pointer; color: #2b211c;
+      padding: .75rem .9rem; border-radius: 12px; background: #faf6f1;
+      border: 1.5px solid #e8ddd2;
+    }
+    .opt .note { display: block; font-size: .8rem; font-weight: 500; color: #7a6a5f; }
+    .opt:hover { border-color: #d8c5ae; }
+    .opt.sel { border-color: #ff9108; background: #fff4e6; box-shadow: inset 0 0 0 1px #ff9108; }
+    .opt .check { font-weight: 900; color: #e07c00; }
+
+    .field input {
+      width: 140px; padding: .7rem; font: inherit; font-weight: 700;
+      border: 1.5px solid #e8ddd2; border-radius: 10px; background: #faf6f1; color: #2b211c;
+    }
+
+    .btnrow { display: flex; justify-content: space-between; margin-top: 1.2rem; gap: .6rem; }
+    .btn {
+      font: inherit; font-weight: 700; cursor: pointer; border: 0;
+      padding: .7rem 1.2rem; border-radius: 999px;
+    }
+    .btn.primary { background: #ff9108; color: #fff; }
+    .btn.primary:disabled { opacity: .35; cursor: default; }
+    .btn.ghost { background: #fff2e3; color: #b35a00; }
+
+    .result-emoji { font-size: 2.2rem; }
+    .result-title { font-family: "Nunito", sans-serif; font-size: 1.6rem; font-weight: 900; color: #2b211c; margin-top: .2rem; }
+    .result-sub { color: #7a6a5f; font-size: .95rem; margin-top: .2rem; }
+    .chiprow { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .chip {
+      font-size: .78rem; font-weight: 700; padding: .3rem .65rem;
+      border-radius: 999px; background: #fff4e6; color: #b35a00;
+    }
+    .why { margin-top: .9rem; font-size: .9rem; color: #5f5248; }
+    .why b { color: #2b211c; display: block; margin-bottom: .2rem; }
+    .whyline { display: block; margin-top: .15rem; }
+    .summary { margin-top: 1.1rem; border-top: 1px dashed #e8ddd2; padding-top: .8rem; }
+    .summary .row { display: flex; justify-content: space-between; font-size: .85rem; color: #7a6a5f; padding: .18rem 0; }
+    .summary .row b { color: #2b211c; font-weight: 600; }
+
+    .in-app-note {
+      background: #fff2e3; border-radius: 10px; padding: .8rem 1rem;
+      margin-top: 1.1rem; font-size: .88rem; color: #5f5248;
+    }
+    .in-app-note a { color: #b35a00; font-weight: 700; }
+
+    .footer-note { text-align: center; margin-top: 2rem; font-size: .85rem; color: rgba(255,255,255,.75); }
+    .footer-note a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <img class="logo" src="assets/splash-logo.png" alt="Pullups logo" />
+      <h1>Find the right training plan</h1>
+      <p class="tagline">The same wizard that's in the app &mdash; seven quick questions.</p>
+    </div>
+    <div class="card" id="wizard"></div>
+  </div>
+  <p class="footer-note">&copy; 2027 Robert Ruzitschka &middot; <a href="index.html">Pullups</a> &middot; <a href="manual.html">User Manual</a></p>
+
+  <script>
+  "use strict";
+  /* Recommendation engine — a 1:1 mirror of the app's
+     PlanRecommendation.wizardRecommendation (ADR 0015). Same inputs,
+     same rules, same rationale lines. */
+
+  const PLANS = {
+    firstPullup:  { emoji: "\u{1F331}", title: "First Pull-Up",
+      sub: "Timed holds, negatives and assisted volume \u2014 three stages from 0 to 4\u20135 strict reps.", sessions: 3 },
+    strength2day: { emoji: "\u{1F4AA}", title: "Strength",
+      sub: "Low-rep strength work with a biweekly capacity test.", sessions: 2 },
+    balanced:     { emoji: "\u2696\uFE0F", title: "Balanced",
+      sub: "Strength plus volume days, biweekly capacity test.", sessions: 3 },
+    mixed:        { emoji: "\uD83D\uDD00", title: "Mixed Intensity",
+      sub: "Strength, volume and technique days in one week.", sessions: 3 },
+    endurance:    { emoji: "\uD83D\uDD01", title: "Endurance",
+      sub: "Volume weeks with a pyramid day and biweekly capacity test.", sessions: 3 },
+    fighter:      { emoji: "\uD83D\uDD25", title: "High Frequency",
+      sub: "Biweekly max test, pyramid, weighted and volume days \u2014 trimmed for recovery.", sessions: 5 },
+  };
+
+  // ---- state ----
+  const state = { birthYear: "", sex: null, ability: null, exactMax: "", days: null, goal: null, belt: null };
+  let stepIndex = 0;
+
+  const SEX = [
+    { key: "female", label: "Female" },
+    { key: "male", label: "Male" },
+    { key: "skip", label: "Prefer not to say" },
+  ];
+  const ABILITY = [
+    { key: "none", label: "None yet", note: "or only with assistance", mid: 0, lo: 0, hi: 0 },
+    { key: "1-3", label: "1 \u2013 3", mid: 2, lo: 1, hi: 3 },
+    { key: "4-9", label: "4 \u2013 9", mid: 6, lo: 4, hi: 9 },
+    { key: "10plus", label: "10 or more", mid: 12, lo: 10, hi: 99 },
+  ];
+  const DAYS = [
+    { key: "2", label: "2 days", n: 2 },
+    { key: "3", label: "3 days", n: 3 },
+    { key: "4plus", label: "4 or more", n: 4 },
+  ];
+  const GOALS = [
+    { key: "first", label: "My first strict pull-up" },
+    { key: "strength", label: "Max strength" },
+    { key: "endurance", label: "Endurance" },
+    { key: "allround", label: "All-round" },
+  ];
+
+  function estMax(ability) {
+    const b = ABILITY.find(x => x.key === ability);
+    return b ? b.mid : 0;
+  }
+  function exactMaxValue() {
+    if (!state.ability || state.ability === "none") return null;
+    const n = parseInt(state.exactMax, 10);
+    if (isNaN(n)) return null;
+    const b = ABILITY.find(x => x.key === state.ability);
+    return Math.min(Math.max(n, b.lo), b.hi);
+  }
+  function calibratedMax() {
+    const exact = exactMaxValue();
+    return exact !== null ? exact : estMax(state.ability);
+  }
+  function age() {
+    const y = parseInt(state.birthYear, 10);
+    if (isNaN(y) || y < 1930 || y > 2100) return null;
+    return new Date().getFullYear() - y;
+  }
+
+  /* ---- engine (mirrors PlanRecommendation.wizardRecommendation) ---- */
+  function usesWeighted(maxReps, weightedGoal, over60) {
+    if (maxReps < 6) return false;
+    if (maxReps < 8 && weightedGoal !== "weightedStrength") return false;
+    if (over60 && weightedGoal !== "weightedStrength") return false;
+    return true;
+  }
+
+  function recommend() {
+    const why = [];
+    const maxReps = calibratedMax();
+    const over60 = (age() ?? 0) >= 60;
+    let goalKey = state.goal;             // first | strength | endurance | allround
+    let weightedGoalKey = goalKey;        // the 6–7-band exception check
+
+    if (maxReps <= 3) {
+      why.push(maxReps === 0
+        ? "You can't do a strict rep yet — the staged hold/negative path is built for exactly this."
+        : "At 1–3 strict reps, the staged First Pull-Up path gets you to 4–5.");
+      return { plan: "firstPullup", weighted: false, why };
+    }
+    if (goalKey === "first") {
+      why.push("You already do strict reps — the First Pull-Up plan targets 0–3, so the schedule below fits better.");
+      goalKey = "allround";
+    }
+    const days = DAYS.find(d => d.key === state.days).n;
+
+    let plan;
+    if (goalKey === "endurance") {
+      if (days >= 4) {
+        plan = "fighter";
+        why.push("You can train 4+ days a week — High Frequency spreads volume, pyramid and test work across them.");
+      } else {
+        plan = "endurance";
+        why.push("Endurance weeks train many-rep volume with a pyramid day for sustained effort.");
+      }
+    } else if (days < 3) {
+      plan = "strength2day";
+      why.push("Two focused days with a biweekly capacity test is the honest schedule for two sessions.");
+    } else if (days === 3) {
+      plan = "mixed";
+      why.push("Three days fit one strength, one volume and one technique session per week.");
+    } else {
+      plan = "fighter";
+      why.push("4+ days a week fit High Frequency — strength, volume and weighted work spread across the week.");
+    }
+
+    // 60+ cap (ADR 0015): no recommendation above 3 sessions/week.
+    if (over60 && PLANS[plan].sessions > 3) {
+      plan = goalKey === "endurance" ? "endurance" : "mixed";
+      why.unshift("At 60+, recovery between pulling sessions is slower — start with 3 sessions; you can step up later.");
+    }
+
+    // Weighted half (ADR 0012): the belt is a hard requirement.
+    const hasBelt = state.belt === "yes";
+    let weighted;
+    if (!hasBelt) {
+      weighted = false;
+      why.push("No belt? The plan swaps the weighted day for a moderate bodyweight day automatically.");
+    } else {
+      weighted = usesWeighted(maxReps, weightedGoalKey, over60);
+      if (weighted) {
+        why.push("Max ≥ 6 with a belt unlocks weighted work — starting at +2.5–5 kg once reps top out.");
+      } else if (maxReps < 6) {
+        why.push("Below 6 strict reps, added load would be supramaximal — the weighted day stays off.");
+      } else if (over60) {
+        why.push("From 60 on, the app swaps the weighted day for moderate bodyweight work (safer joints, same progression).");
+      } else {
+        why.push("At 6–7 reps the weighted day stays off unless you pick the weighted-strength goal.");
+      }
+    }
+    return { plan, weighted, why };
+  }
+
+  /* ---- DOM helpers (no innerHTML anywhere) ---- */
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null) continue;
+      if (k === "class") node.className = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
+    }
+    for (const c of children.flat(Infinity)) {
+      if (c === null || c === undefined || c === false) continue;
+      node.append(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+    return node;
+  }
+
+  const STEPS = ["birthYear", "sex", "ability", "exactMax", "days", "goal", "belt"];
+  function activeSteps() {
+    return STEPS.filter(s => s !== "exactMax" || (state.ability && state.ability !== "none"));
+  }
+  function isAnswered(step) {
+    switch (step) {
+      case "birthYear": return age() !== null;
+      case "sex": return state.sex !== null;
+      case "ability": return state.ability !== null;
+      case "exactMax": return exactMaxValue() !== null;
+      case "days": return state.days !== null;
+      case "goal": return state.goal !== null;
+      case "belt": return state.belt !== null;
+    }
+  }
+  function allAnswered() { return activeSteps().every(isAnswered); }
+
+  function optionRow(label, note, selected, onPick) {
+    const left = el("span", {}, label);
+    if (note) left.append(el("span", { class: "note" }, " — " + note));
+    return el("button", {
+      class: "opt" + (selected ? " sel" : ""),
+      onclick: () => { onPick(); render(); },
+    },
+      left,
+      selected ? el("span", { class: "check" }, "\u2713") : null
+    );
+  }
+  function numberField(id, value, onInput, placeholder) {
+    const input = el("input", { type: "number", id, placeholder: placeholder || "", min: "0" });
+    input.value = value;
+    input.addEventListener("input", () => { onInput(input.value); render(); });
+    return input;
+  }
+
+  function stepCard() {
+    const steps = activeSteps();
+    const i = Math.min(stepIndex, steps.length - 1);
+    const step = steps[i];
+    const card = el("div", {},
+      el("div", { class: "progress" },
+        el("div", { style: "width:" + (steps.filter(isAnswered).length / steps.length) * 100 + "%" })),
+      el("div", { class: "step-kicker" }, "Question " + (i + 1) + " of " + steps.length),
+    );
+
+    if (step === "birthYear") {
+      card.append(
+        el("div", { class: "q" }, "What year were you born?"),
+        el("div", { class: "qhint" }, "Only used to pick safe starting work and age norms past 60."),
+        el("div", { class: "field" }, numberField("birth-year", state.birthYear, v => { state.birthYear = v; }))
+      );
+    } else if (step === "sex") {
+      card.append(
+        el("div", { class: "q" }, "Sex ", el("span", { class: "note" }, "(optional)")),
+        el("div", { class: "qhint" }, "Skip if you prefer — it only fills the age-norm tables, never the plan itself."),
+        el("div", { class: "options" }, SEX.map(o => optionRow(o.label, null, state.sex === o.key, () => { state.sex = o.key; })))
+      );
+    } else if (step === "ability") {
+      card.append(
+        el("div", { class: "q" }, "How many strict pull-ups can you do right now — dead hang to chin over bar?"),
+        el("div", { class: "options" }, ABILITY.map(a =>
+          optionRow(a.label, a.note || null, state.ability === a.key, () => {
+            state.ability = a.key;
+            if (a.key === "none") state.exactMax = "";
+          })))
+      );
+    } else if (step === "exactMax") {
+      card.append(
+        el("div", { class: "q" }, "And your exact max — how many strict reps in one all-out set?"),
+        el("div", { class: "qhint" }, "This calibrates your baseline: it decides the weighted gate and your volume tier."),
+        el("div", { class: "field" }, numberField("exact-max", state.exactMax, v => { state.exactMax = v; }, "e.g. 7"))
+      );
+    } else if (step === "days") {
+      card.append(
+        el("div", { class: "q" }, "How many days a week can you realistically train?"),
+        el("div", { class: "options" }, DAYS.map(d => optionRow(d.label, null, state.days === d.key, () => { state.days = d.key; })))
+      );
+    } else if (step === "goal") {
+      card.append(
+        el("div", { class: "q" }, "What's your main goal?"),
+        el("div", { class: "options" }, GOALS.map(g => optionRow(g.label, null, state.goal === g.key, () => { state.goal = g.key; })))
+      );
+    } else {
+      card.append(
+        el("div", { class: "q" }, "Do you have access to a weight belt for added-load pull-ups?"),
+        el("div", { class: "options" },
+          optionRow("Yes", null, state.belt === "yes", () => { state.belt = "yes"; }),
+          optionRow("No", null, state.belt === "no", () => { state.belt = "no"; }))
+      );
+    }
+
+    const buttons = el("div", { class: "btnrow" });
+    if (i > 0) buttons.append(el("button", { class: "btn ghost", onclick: () => { stepIndex--; render(); } }, "Back"));
+    buttons.append(el("button", {
+      class: "btn primary",
+      disabled: isAnswered(step) ? null : "disabled",
+      onclick: () => { stepIndex++; render(); },
+    }, i === steps.length - 1 ? "See my plan" : "Next"));
+    card.append(buttons);
+    return card;
+  }
+
+  function resultCard() {
+    const rec = recommend();
+    const p = PLANS[rec.plan];
+    const exact = exactMaxValue();
+    const card = el("div", {},
+      el("div", { class: "result-emoji" }, p.emoji),
+      el("div", { class: "result-title" }, p.title),
+      el("div", { class: "result-sub" }, p.sub),
+      el("div", { class: "chiprow" },
+        el("span", { class: "chip" }, exact !== null ? maxRepsLabel() : "~" + calibratedMax() + " rep baseline"),
+        el("span", { class: "chip" }, rec.weighted ? "Weighted: on" : "Weighted: bodyweight"),
+        el("span", { class: "chip" }, "3 + 1 deload cycle")),
+      el("div", { class: "why" },
+        el("b", {}, "Why this plan"),
+        rec.why.map(w => el("span", { class: "whyline" }, "\u00B7 " + w))),
+      summary(),
+      el("div", { class: "in-app-note" },
+        "This recommendation comes from the same rules the ",
+        el("a", { href: "manual.html#training-plans" }, "Pullups app"),
+        " uses. Open the app, tap \u201CHelp me choose a plan\u201D in the training-plan catalog, answer the same questions and start the plan pre-filled \u2014 or pick ",
+        el("strong", {}, p.title),
+        " from the catalog directly."),
+      el("div", { class: "btnrow" },
+        el("button", { class: "btn ghost", onclick: reset }, "Start over"))
+    );
+    return card;
+  }
+
+  function maxRepsLabel() { return exactMaxValue() + "-rep max"; }
+
+  function summary() {
+    const rows = [
+      ["Ability", ABILITY.find(a => a.key === state.ability).label],
+      exactMaxValue() !== null ? ["Exact max", exactMaxValue() + " reps"] : null,
+      ["Days", DAYS.find(d => d.key === state.days).label],
+      ["Goal", GOALS.find(g => g.key === state.goal).label],
+      ["Belt", state.belt === "yes" ? "Available" : "Not available"],
+      ["Age", age() !== null ? String(age()) : "\u2014"],
+      ["Sex", SEX.find(s => s.key === state.sex).label],
+    ].filter(Boolean);
+    return el("div", { class: "summary" },
+      rows.map(([k, v]) => el("div", { class: "row" }, el("span", {}, k), el("b", {}, v))));
+  }
+
+  function reset() {
+    Object.keys(state).forEach(k => { state[k] = k === "birthYear" || k === "exactMax" ? "" : null; });
+    stepIndex = 0;
+    render();
+  }
+
+  function render() {
+    const wizard = document.getElementById("wizard");
+    wizard.replaceChildren(allAnswered() ? resultCard() : stepCard());
+  }
+  render();
+  </script>
+</body>
+</html>
