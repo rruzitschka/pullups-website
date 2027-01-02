@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pullups — User Manual</title>
+  <meta name="description" content="Pullups user manual — how to log sets, follow training plans, chase goals and track your progress. Track. Improve. Repeat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #733005, #ff9108);
+      color: #fff;
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+
+    .page { max-width: 760px; margin: 0 auto; }
+
+    .logo { width: 72px; height: 72px; }
+
+    h1 {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 14px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 6px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      color: #2b211c;
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      margin-top: 1.5rem;
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .card h2 {
+      font-family: "Nunito", -apple-system, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 1.6rem 0 0.6rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #eee0d2;
+    }
+
+    .card h2:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .card h3 {
+      font-family: "Nunito", -apple-system, sans-serif;
+      font-size: 1.02rem;
+      font-weight: 900;
+      margin: 1.1rem 0 0.4rem;
+    }
+
+    .card p { margin-bottom: 0.75rem; }
+
+    .card ul, .card ol { margin: 0.5rem 0 0.75rem 1.25rem; }
+
+    .card li { margin-bottom: 0.35rem; }
+
+    .card a { color: #b35a00; font-weight: 700; text-decoration: none; }
+
+    .card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.92rem;
+    }
+
+    .card th, .card td {
+      text-align: left;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #eee0d2;
+      vertical-align: top;
+    }
+
+    .card th {
+      font-family: "Nunito", -apple-system, sans-serif;
+      font-weight: 900;
+      color: #9a4d00;
+    }
+
+    .card strong { font-weight: 700; }
+
+    .toc {
+      background: #fff2e3;
+      border-radius: 10px;
+      padding: 0.85rem 1rem 0.85rem 1.6rem;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+    }
+
+    .toc li { margin-bottom: 0.2rem; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-note a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img class="logo" src="assets/splash-logo.png" alt="Pullups logo" />
+    <h1>User Manual</h1>
+    <p class="tagline">Pullups — Track. Improve. Repeat.</p>
+
+    <div class="card">
+      <p><strong>Pullups</strong> is a local-first iOS app for pull-up training:
+        log your sets, follow a training plan, chase goals, and watch your
+        streaks and records grow. No account, no cloud — all data stays on
+        your device.</p>
+
+      <h2 id="contents">Contents</h2>
+      <ol class="toc">
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#train-tab">The Train tab</a></li>
+        <li><a href="#logging-sets">Logging sets</a></li>
+        <li><a href="#training-plans">Training plans</a></li>
+        <li><a href="#progression">Progression and the deload cycle</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#widget-reminders">Widget and reminders</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ol>
+
+      <h2 id="getting-started">1. Getting started</h2>
+      <p>When you first open Pullups you can start training immediately:</p>
+      <ul>
+        <li><strong>No plan yet?</strong> Just tap <strong>Add Set</strong> and
+          log what you did — reps, optional weight, optional effort.
+          Everything is counted in your stats from day one.</li>
+        <li><strong>Want structure?</strong> Open the <strong>Training
+          plan</strong> section and pick a plan. The app asks for your
+          <strong>max reps in one set</strong> and builds the plan around it.</li>
+        <li>A short <strong>max test</strong> on the first day of a plan
+          establishes your baseline. It's just a normal workout — go all out
+          once.</li>
+      </ul>
+
+      <h2 id="train-tab">2. The Train tab</h2>
+      <p>The Train tab is your daily home screen:</p>
+      <ul>
+        <li><strong>Hero overview</strong> — your total reps and sets, training
+          volume, and a ring showing your progress toward today's target
+          ("X to go"): the planned reps of today's session when a plan is
+          active, a <strong>rest-day badge</strong> on the plan's days off
+          (rest days are part of the plan — the ring never nags you to do
+          more), otherwise your per-day goal from the Goals tab.</li>
+        <li><strong>Training plan section</strong> — today's session as a
+          <strong>Start daily workout</strong> card: how many sets are left and
+          roughly how long it will take. Below it, a compact line shows how far
+          through the plan you are.</li>
+        <li><strong>Add Set</strong> — free-form logging for sets outside a
+          plan.</li>
+      </ul>
+
+      <h2 id="logging-sets">3. Logging sets</h2>
+      <p>Every set records:</p>
+      <table>
+        <tr><th>Field</th><th>Meaning</th></tr>
+        <tr><td><strong>Reps</strong></td><td>Pull-ups completed in the set</td></tr>
+        <tr><td><strong>Weight</strong></td><td>Optional; added weight for weighted pull-ups</td></tr>
+        <tr><td><strong>Effort</strong></td><td>Optional; how many reps you had left in reserve (0 = failure, 1–3 = hard to comfortable)</td></tr>
+      </table>
+      <p>Effort is optional but useful: the app uses it to watch for
+        overtraining (see <a href="#settings">Settings</a>).</p>
+
+      <h3>Structured vs. extra sets</h3>
+      <p>Sets logged close together (within 10 minutes between sets, 60 minutes
+        overall) count toward your planned session &mdash; on <strong>any day
+        within the training week</strong>, not just the session's scheduled
+        weekday. Sets scattered outside such windows are counted as
+        <strong>extra volume</strong> &mdash; they don't complete the session,
+        but they still feed your stats, streaks and records.</p>
+
+      <h3>Records</h3>
+      <p>When a set beats one of your records (most reps in one set, most reps
+        in a day, and more), you get a confetti celebration. PRs are detected
+        the moment you save the set.</p>
+
+      <h2 id="training-plans">4. Training plans</h2>
+      <p>Open the <strong>Training plan</strong> section to browse the catalog.
+        Five templates are listed, grouped by focus (a sixth, <strong>Mixed
+        Intensity</strong>, is reachable through the wizard below):</p>
+      <table>
+        <tr><th>Plan</th><th>Sessions/week</th><th>Focus</th></tr>
+        <tr><td><strong>First Pull-Up</strong></td><td>3</td><td>Zero to 4&ndash;5 strict reps: holds, negatives, assisted volume</td></tr>
+        <tr><td><strong>Strength</strong></td><td>2</td><td>Low reps, added weight</td></tr>
+        <tr><td><strong>Balanced</strong></td><td>3</td><td>Strength plus submaximal volume days</td></tr>
+        <tr><td><strong>Endurance</strong></td><td>3</td><td>Volume with a pyramid day and biweekly capacity test</td></tr>
+        <tr><td><strong>High Frequency</strong></td><td>5</td><td>Biweekly max test, pyramid, weighted and volume days</td></tr>
+      </table>
+
+      <p><strong>Not sure which plan fits?</strong> The catalog offers
+        <strong>Help me choose a plan</strong> at the top: a short wizard asks
+        your birth year, your sex (optional &mdash; "Prefer not to say" is
+        fine), how many strict pull-ups you can do (and your exact max, if
+        any), how many days a week you can train, your goal, and whether you
+        have a weight belt &mdash; then recommends a template and opens the
+        setup screen pre-filled. Age and gender are asked only once and stored
+        in your profile (Settings); the recommendation is advisory, every
+        template stays manually selectable, and nothing is written until you
+        actually start the plan.</p>
+
+      <h3>Example week at a max of 8 reps</h3>
+      <p>Your plan is generated from your own max, so your numbers scale
+        accordingly:</p>
+      <table>
+        <tr><th>Plan</th><th>Your week</th></tr>
+        <tr><td><strong>Strength</strong></td><td>Mon: 5&times;5 &middot; Thu: 3&times;3 @ +2.5 kg + 2&times;4 back-offs &middot; Sat: Max Test + 2&times;4 (odd weeks)</td></tr>
+        <tr><td><strong>Balanced</strong></td><td>Mon: 5&times;5 Strength &middot; Wed: 6&times;3 Volume &middot; Fri: 4&times;2 Technique &middot; Sat: Max Test + 2&times;4 (odd weeks)</td></tr>
+        <tr><td><strong>Endurance</strong></td><td>Tue: 8&times;2 Density &middot; Thu: Pyramid 2-3-5-3-2 &middot; Sat: Max Test + 2&times;4 back-offs</td></tr>
+        <tr><td><strong>High Frequency</strong></td><td>Sun: Max Test + 2&times;4 back-offs &middot; Tue: 3&times;3 @ +2.5 kg &middot; Wed: Pyramid 2-3-5-3-2 &middot; Thu: 5&times;5 &middot; Fri: 4&times;5</td></tr>
+      </table>
+
+      <h3>What the sessions are for</h3>
+      <ul>
+        <li><strong>Strength</strong> &mdash; the progressed core of the week:
+          moderate reps at roughly 60% of your max, kept 1&ndash;2 reps short of
+          failure.</li>
+        <li><strong>Volume</strong> &mdash; total reps from <em>more sets</em>, not
+          longer sets, so it stays comfortably submaximal.</li>
+        <li><strong>Technique</strong> &mdash; deliberate practice: 1&ndash;3 reps per
+          set at every max, performed as paused tempo &mdash; 1&nbsp;s active hang,
+          explosive pull, 1&ndash;2&nbsp;s hold at the bar, 3&nbsp;s down. Easy on
+          purpose &mdash; it never progresses and is never reduced in deload
+          weeks.</li>
+        <li><strong>Endurance</strong> &mdash; tier-scaled density sets at an easy
+          share of your max on short rest, a pyramid day for sustained-effort
+          practice, and a biweekly max test that anchors progression.</li>
+        <li><strong>Weighted</strong> &mdash; its own progression: 3&times;3 &rarr;
+          3&times;4 &rarr; 3&times;5 at the current weight, then +1 kg and back to
+          3&times;3.</li>
+        <li><strong>Max Test</strong> &mdash; one all-out set plus two back-offs
+          at half your max, biweekly for every plan (odd training weeks). On
+          off weeks you do a <strong>controlled top set</strong> at two reps
+          under your max instead of an all-out effort. Long rests keep the
+          back-offs submaximal: about 3.5 minutes after the all-out set,
+          2 minutes after each back-off. The only failure set of its week; the
+          result raises your max and refreshes max-derived sets.</li>
+        <li><strong>Pyramid</strong> &mdash; a fixed 5-rung ladder at
+          20/40/60/40/20% of your max: it grows with you, stays comfortably
+          submaximal, and never explodes into an undoable session.</li>
+      </ul>
+      <ul>
+        <li>Each plan detail page previews the generated weekly structure based
+          on your current max, so you know exactly what you're signing up
+          for.</li>
+        <li>A <strong>Recommended</strong> badge marks plans that match your
+          active goal.</li>
+        <li>If you're 60 or older (set in your profile), the recommendations
+          stay at <strong>three sessions per week or fewer</strong> &mdash; you
+          can still pick any plan manually.</li>
+        <li>Only <strong>one plan is active</strong> at a time. Switching plans
+          regenerates the prescriptions and never touches your logged sets.</li>
+      </ul>
+
+      <h3>Editing your plan</h3>
+      <p>In the plan editor you can change which days you train and edit
+        individual set targets. Edited targets become <strong>overrides</strong>
+        &mdash; the weekly progression will never overwrite them.</p>
+
+      <h2 id="progression">5. Progression and the deload cycle</h2>
+      <p>When you follow a plan, the app grows it for you:</p>
+      <ul>
+        <li><strong>Weekly progression</strong> &mdash; each session progresses
+          independently: when a session of the week was completed, its own
+          next week's volume increases (default ~10%, configurable) while
+          skipped sessions simply wait. The increase is spread across your
+          lowest-rep sets. Weighted work adds reps first; once you reach the
+          top of the rep range, the weight steps up (default +1 kg).
+          Complete your sessions <strong>any day within the training
+          week</strong> &mdash; a session drifted by a day (or two sessions
+          merged into one workout) still counts toward progression.</li>
+        <li><strong>Deload cycle</strong> — training runs in cycles of overload
+          weeks followed by a <strong>deload week</strong> (default 3+1). In a
+          deload week your targets are shown reduced so your body can recover;
+          the max test is skipped. The next cycle opens with a fresh max
+          test.</li>
+        <li><strong>Overtraining guard</strong> — if you log several
+          Hard/Failure-effort sets within a week, the app warns you and offers
+          a one-tap deload for the rest of the week (or a plan change). You can
+          turn these warnings off in Settings.</li>
+      </ul>
+      <p>Your actual performance always wins: the app recalculates max-based
+        sets (max tests and pyramids) from your real results.</p>
+      <p><strong>Volume tiers.</strong> As your max grows past 10 and then 20
+        reps, newly generated plans add sets to the Strength and Volume
+        days — more total volume from more sets, never longer sets. When
+        your max crosses a tier, the app offers a one-tap
+        <strong>Regenerate</strong> (logged workouts are never affected;
+        manual overrides are reset). Plans never regenerate on their own.</p>
+
+      <h2 id="history">6. History</h2>
+      <p>The History tab lists your past days, collapsed to "N sets, X reps
+        total" with the date as section header. Tap a day to see every set with
+        its time, reps, weight and effort.</p>
+
+      <h2 id="goals">7. Goals</h2>
+      <p>Goals in Pullups are <strong>milestones, not marching orders</strong>.
+        When a training plan is active, the plan drives your training —
+        progression and scheduled max tests will carry you past most rep
+        goals automatically. Goals exist so you can celebrate crossing them
+        (progress bars, confetti, the Reached section below).</p>
+      <p>Create goals in the Goals tab:</p>
+      <ul>
+        <li><strong>Max reps in one set</strong></li>
+        <li><strong>Total reps per day</strong></li>
+        <li><strong>Total reps per week</strong></li>
+      </ul>
+      <p>Active goals show a progress bar; when you cross a goal it moves to
+        the <strong>Reached</strong> section with the achieved value and the
+        date you hit it.</p>
+
+      <h2 id="stats">8. Stats</h2>
+      <p>The Stats tab shows stat cards &mdash; totals, volume, bests &mdash; with a
+        Week / Month / Year / All filter, plus a <strong>benchmark card</strong>
+        that rates your max reps against general population norms for your age
+        bracket and gender (based on the birth year and gender in your
+        profile). The comparison is optional: if you prefer not to say which
+        gender you are, the card stays empty &mdash; nothing is guessed, and
+        your training plan is identical either way (plan calibration depends
+        only on your max, not on gender).</p>
+
+      <h2 id="widget-reminders">9. Widget and reminders</h2>
+      <ul>
+        <li><strong>Home Screen widget</strong> — shows today's planned-session
+          progress, or "Rest Day!". It refreshes automatically at midnight.</li>
+        <li><strong>Daily reminder</strong> — an optional lock-screen
+          notification at your chosen time. It knows your plan: it names
+          today's session, or says it's a rest day. When you've completed the
+          day's sets, the reminder is cancelled automatically.</li>
+      </ul>
+      <p>Enable both from the iOS Home Screen (long-press → + → Widgets) and in
+        <strong>Settings → Reminders</strong>.</p>
+
+      <h2 id="settings">10. Settings</h2>
+      <p>The Settings sheet contains:</p>
+      <table>
+        <tr><th>Section</th><th>What it does</th></tr>
+        <tr><td><strong>Training Cycle</strong></td><td>Overload weeks per cycle (1–5) and deload on/off</td></tr>
+        <tr><td><strong>Progression</strong></td><td>Weekly volume increase (5–15%) and weighted weight step</td></tr>
+        <tr><td><strong>Profile</strong></td><td>Birth year and gender &mdash; used for age norms and plan recommendations. Gender is optional ("Not set"); without it the age rating in Stats stays empty</td></tr>
+        <tr><td><strong>Safety</strong></td><td>Overtraining warnings on/off</td></tr>
+        <tr><td><strong>Reminders</strong></td><td>Daily reminder on/off and time</td></tr>
+        <tr><td><strong>About</strong></td><td>Version, copyright, and the privacy policy</td></tr>
+      </table>
+
+      <h2 id="privacy">11. Privacy</h2>
+      <p>Pullups has no accounts, no analytics, no ads and no network access.
+        All of your data lives in a local database on your device. Deleting the
+        app deletes your data. Full details: see the
+        <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+
+    <p class="footer-note">© 2027 Robert Ruzitschka · <a href="index.html">Pullups</a></p>
+  </div>
+</body>
+</html>

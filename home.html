@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pullups — Track. Improve. Repeat.</title>
+  <meta name="description" content="Pullups — a local-first iOS app for pull-up training. Log sets, follow training plans, chase goals. All data stays on your device." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #733005, #ff9108);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .page { max-width: 880px; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      width: 140px;
+      height: 140px;
+      max-width: 40vw;
+      animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    h1 {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+      animation: rise 0.6s ease 0.1s both;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 10px;
+      animation: rise 0.6s ease 0.2s both;
+    }
+
+    .store-badge {
+      display: inline-block;
+      margin-top: 26px;
+      animation: rise 0.6s ease 0.3s both;
+    }
+
+    .store-badge img {
+      display: block;
+      height: 50px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      color: #2b211c;
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      margin-top: 2.5rem;
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .card h2 {
+      font-family: "Nunito", -apple-system, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .feature h3 {
+      font-family: "Nunito", -apple-system, sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #9a4d00;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature p { font-size: 0.92rem; margin: 0; }
+
+    .privacy-note {
+      background: #fff2e3;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-top: 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .links a {
+      color: #b35a00;
+      font-weight: 700;
+      text-decoration: none;
+      background: #fff2e3;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .links a:hover { background: #ffe4c4; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    footer a { color: inherit; }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    @keyframes rise {
+      from { transform: translateY(12px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <img class="logo" src="assets/splash-logo.png" alt="Pullups logo" />
+      <h1>Pullups</h1>
+      <p class="tagline">Track. Improve. Repeat.</p>
+      <!-- Point the href at the live App Store URL at release -->
+      <a class="store-badge" title="Coming soon to the App Store">
+        <img src="assets/app-store-badge.svg" alt="Download on the App Store" />
+      </a>
+    </div>
+
+    <div class="card">
+      <h2>The pull-up tracker that stays out of your way</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Log sets in seconds</h3>
+          <p>Reps, weight and effort — free-form logging that counts every rep
+            toward your stats, streaks and records.</p>
+        </div>
+        <div class="feature">
+          <h3>Follow a plan</h3>
+          <p>Four training plans from Strength to the 5-day High Frequency
+            template — guided workouts with rest countdowns, built around
+            your max.</p>
+        </div>
+        <div class="feature">
+          <h3>Progress that programs itself</h3>
+          <p>Weekly progression, weighted double progression and built-in
+            deload cycles — the app grows your plan as you get stronger.</p>
+        </div>
+        <div class="feature">
+          <h3>Chase goals</h3>
+          <p>Set goals for max reps, daily or weekly totals — and celebrate
+            when you cross them, with confetti and a permanent record.</p>
+        </div>
+        <div class="feature">
+          <h3>See your progress</h3>
+          <p>Streaks, records and benchmarks against general population norms
+            for your age and gender.</p>
+        </div>
+        <div class="feature">
+          <h3>Widget &amp; reminders</h3>
+          <p>Today's session on your Home Screen, and a daily lock-screen
+            reminder that knows your plan — and cancels itself when you're
+            done.</p>
+        </div>
+      </div>
+      <div class="privacy-note">
+        <strong>Private by design.</strong> No accounts, no tracking, no ads,
+        no network access — all data stays on your device. Deleting the app
+        deletes your data. See the <a href="privacy.html">Privacy Policy</a>.
+      </div>
+      <div class="links">
+        <a href="manual.html">User Manual</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2027 Robert Ruzitschka · <a href="index.html">Coming soon</a></footer>
+</body>
+</html>
